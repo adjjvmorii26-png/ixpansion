@@ -72,3 +72,12 @@ skill_builder:create_skill({
 
 ## Safety
 Generate changes in a proposal or feature branch. Integration into `api/index.py`, routing, or dashboards requires explicit approval, exact file review, regression tests, and rollback reference. Never write directly to the default branch or activate a generated skill automatically.
+
+
+## Evidence-led evolution
+
+For a substantial skill change, use the [Organism Evolution Observatory](../../organism-evolution-observatory/SKILL.md) lifecycle: capture the baseline, isolate the mutation, test, compare, and retain or roll back.
+
+Use [aliveness-injector](../../aliveness-injector/SKILL.md) when a reproducible failure, stale dependency, repeated correction, or missing test provides evidence for improvement. Use [play-pressure](../../play-pressure/SKILL.md) to create a bounded experimental twin when an alternate workflow could expose a better design.
+
+New skills remain proposals until their metadata, safety contract, regression coverage, registry entry, and rollback reference are reviewed. Do not auto-activate or publish generated skills.
