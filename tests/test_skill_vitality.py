@@ -49,6 +49,24 @@ class SkillVitalityTests(unittest.TestCase):
         report = validate_skills(self.repo({"skills/a/SKILL.md": doc + "\ngit push origin main\n"}))
         self.assertTrue(any("production/default-branch" in item for item in report.errors))
 
+    def test_referenced_checklist_direct_push_fails(self):
+        skill = "---\nname: alpha\ndescription: A sufficiently long description.\n---\n"
+        report = validate_skills(self.repo({
+            "skills/a/SKILL.md": skill,
+            "codetools/plugins/example/references/checklist.md": "Step 1\ngit push origin main\n",
+        }))
+        self.assertTrue(any("references/checklist.md" in item for item in report.errors))
+
+    def test_folded_yaml_description_is_accepted(self):
+        doc = "---\nname: alpha\ndescription: >-\n  A valid folded description\n  with a continuation line.\n---\n"
+        report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
+        self.assertEqual(report.errors, [])
+
+    def test_literal_yaml_description_is_accepted(self):
+        doc = "---\nname: alpha\ndescription: |-\n  A valid literal description\n  with multiple lines.\n---\n"
+        report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
+        self.assertEqual(report.errors, [])
+
     def test_high_impact_language_warns_without_boundary(self):
         doc = "---\nname: alpha\ndescription: A sufficiently long description.\n---\nDelete obsolete module."
         report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
