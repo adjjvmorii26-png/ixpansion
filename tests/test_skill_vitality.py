@@ -57,6 +57,22 @@ class SkillVitalityTests(unittest.TestCase):
         }))
         self.assertTrue(any("references/checklist.md" in item for item in report.errors))
 
+    def test_inline_markdown_command_in_checklist_fails(self):
+        skill = "---\nname: alpha\ndescription: A sufficiently long description.\n---\n"
+        report = validate_skills(self.repo({
+            "skills/a/SKILL.md": skill,
+            "codetools/plugins/example/references/checklist.md": "- Run git push origin main after changes.\n",
+        }))
+        self.assertTrue(any("references/checklist.md" in item for item in report.errors))
+
+    def test_inline_production_deploy_command_in_checklist_fails(self):
+        skill = "---\nname: alpha\ndescription: A sufficiently long description.\n---\n"
+        report = validate_skills(self.repo({
+            "skills/a/SKILL.md": skill,
+            "codetools/plugins/example/references/checklist.md": "For release, run vercel --yes --prod.\n",
+        }))
+        self.assertTrue(any("references/checklist.md" in item for item in report.errors))
+
     def test_folded_yaml_description_is_accepted(self):
         doc = "---\nname: alpha\ndescription: >-\n  A valid folded description\n  with a continuation line.\n---\n"
         report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
