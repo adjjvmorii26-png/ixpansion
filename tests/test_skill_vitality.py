@@ -62,8 +62,8 @@ class SkillVitalityTests(unittest.TestCase):
 
     def test_unrelated_safety_cue_does_not_suppress_warning(self):
         doc = (
-            "---\\nname: alpha\\ndescription: A sufficiently long description.\\n---\\n"
-            "Delete the archive immediately.\\n\\n"
+            "---\nname: alpha\ndescription: A sufficiently long description.\n---\n"
+            "Delete the archive immediately.\n\n"
             "General policy: all changes should have a rollback plan."
         )
         report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
@@ -71,7 +71,7 @@ class SkillVitalityTests(unittest.TestCase):
 
     def test_safety_boundary_in_same_paragraph_suppresses_warning(self):
         doc = (
-            "---\\nname: alpha\\ndescription: A sufficiently long description.\\n---\\n"
+            "---\nname: alpha\ndescription: A sufficiently long description.\n---\n"
             "Delete the archive only after explicit approval and a verified rollback checkpoint."
         )
         report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
