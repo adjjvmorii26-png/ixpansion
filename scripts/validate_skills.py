@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static health gate for IXPANSION SKILL.md files (stdlib only)."""
+"""Static health gate for IXPANSION skill and referenced policy documents (stdlib only)."""
 from __future__ import annotations
 
 import argparse
@@ -49,22 +49,47 @@ def parse_frontmatter(content: str, path: Path, report: Report) -> dict[str, str
     if end is None:
         report.errors.append(f"{path}: frontmatter is not closed")
         return {}
+
     fields: dict[str, str] = {}
-    for number, line in enumerate(lines[1:end], start=2):
+    index = 1
+    while index < end:
+        line = lines[index]
+        number = index + 1
         if not line.strip() or line.lstrip().startswith("#"):
+            index += 1
             continue
-        if ":" not in line:
+        match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):(?:[ \t]*(.*))?$", line)
+        if not match:
             report.errors.append(f"{path}:{number}: malformed frontmatter field")
+            index += 1
             continue
-        key, value = line.split(":", 1)
-        key = key.strip()
-        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", key):
-            report.errors.append(f"{path}:{number}: invalid metadata key")
-            continue
+
+        key, raw_value = match.group(1), (match.group(2) or "").strip()
         if key in fields:
             report.errors.append(f"{path}:{number}: duplicate '{key}' field")
+            index += 1
             continue
-        fields[key] = _scalar(value)
+
+        if raw_value in {"|", "|-", "|+", ">", ">-", ">+"}:
+            block: list[str] = []
+            index += 1
+            while index < end:
+                candidate = lines[index]
+                if candidate.strip() and not candidate[0].isspace():
+                    break
+                if candidate.strip() and not candidate.startswith((" ", "\t")):
+                    break
+                block.append(candidate.strip())
+                index += 1
+            if raw_value.startswith(">"):
+                value = " ".join(part for part in block if part)
+            else:
+                value = "\n".join(block).strip()
+        else:
+            value = _scalar(raw_value)
+            index += 1
+        fields[key] = value
+
     for required in ("name", "description"):
         if not fields.get(required):
             report.errors.append(f"{path}: frontmatter requires non-empty '{required}'")
@@ -77,9 +102,9 @@ def parse_frontmatter(content: str, path: Path, report: Report) -> dict[str, str
     return fields
 
 
-def discover_skills(root: Path) -> list[Path]:
+def _discover(root: Path, filename: str) -> list[Path]:
     found: list[Path] = []
-    for path in root.rglob("SKILL.md"):
+    for path in root.rglob(filename):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
         if path.is_symlink() or not path.is_file():
@@ -88,17 +113,28 @@ def discover_skills(root: Path) -> list[Path]:
     return sorted(found)
 
 
+def discover_skills(root: Path) -> list[Path]:
+    return _discover(root, "SKILL.md")
+
+
+def discover_policy_docs(root: Path) -> list[Path]:
+    """Find referenced checklists whose instructions govern skill execution."""
+    return _discover(root, "checklist.md")
+
+
 def validate_skills(root: Path) -> Report:
     report = Report()
     if not root.is_dir():
         report.errors.append(f"{root}: repository root does not exist")
         return report
-    paths = discover_skills(root)
-    if not paths:
+
+    skills = discover_skills(root)
+    if not skills:
         report.errors.append(f"{root}: no SKILL.md files found")
         return report
+
     names: dict[str, Path] = {}
-    for path in paths:
+    for path in skills:
         report.checked += 1
         rel = path.relative_to(root).as_posix()
         try:
@@ -116,6 +152,16 @@ def validate_skills(root: Path) -> Report:
                 report.errors.append(f"{rel}: duplicate skill name '{name}' also used by {names[name]}")
             else:
                 names[name] = Path(rel)
+
+    # Skills and their referenced checklists share the same execution policy.
+    documents = sorted(set(skills + discover_policy_docs(root)))
+    for path in documents:
+        rel = path.relative_to(root).as_posix()
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            report.errors.append(f"{rel}: cannot read UTF-8 ({type(exc).__name__})")
+            continue
         for pattern in SECRET_PATTERNS:
             if pattern.search(content):
                 report.errors.append(f"{rel}: possible credential literal detected")
