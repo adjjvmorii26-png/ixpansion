@@ -12,6 +12,8 @@ inventory observed by the Skill Vitality gate.
 | `ixpansion-wave-builder` | Build and validate evolution waves using isolated branches and approval-gated releases | `codetools/plugins/ixpansion-toolkit/skills/ixpansion-wave-builder` |
 | `artifact-parity-gate` | Verify canonical artifacts and their derived copies without silent overwrites | `skills/artifact-parity-gate` |
 | `organism-evolution-observatory` | Coordinate evidence-backed, approval-bounded skill evolution | `skills/organism-evolution-observatory` |
+| `aliveness-injector` | Propose evidence-led skill improvements without expanding authority | `skills/aliveness-injector` |
+| `play-pressure` | Generate and test bounded creative companion experiments | `skills/play-pressure` |
 | `antimemetic_weave` | Analyze absence patterns and negative-space relationships | `skills/r1/antimemetic_weave` |
 | `blog_curator` | Create, classify, search, surface, and safely archive blog posts | `skills/r1/blog_curator` |
 | `chrono_relay` | Analyze temporal mechanics, cyclic memory, and archive timelines | `skills/r1/chrono_relay` |
@@ -33,7 +35,7 @@ inventory observed by the Skill Vitality gate.
 | `truth_cultivator` | Inspect and challenge beliefs using evidence provenance | `skills/r1/truth_cultivator` |
 | `weather_monitor` | Monitor organism vitals and produce bounded health reports | `skills/r1/weather_monitor` |
 
-**Inventory baseline:** 23 repository skill documents. The validator discovers
+**Inventory baseline:** 25 repository skill documents. The validator discovers
 all `SKILL.md` files recursively, so additions outside this table are detected
 and must be registered during review.
 
