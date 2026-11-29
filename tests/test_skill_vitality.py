@@ -60,6 +60,23 @@ class SkillVitalityTests(unittest.TestCase):
         report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
         self.assertEqual(report.warnings, [])
 
+    def test_unrelated_safety_cue_does_not_suppress_warning(self):
+        doc = (
+            "---\\nname: alpha\\ndescription: A sufficiently long description.\\n---\\n"
+            "Delete the archive immediately.\\n\\n"
+            "General policy: all changes should have a rollback plan."
+        )
+        report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
+        self.assertEqual(len(report.warnings), 1)
+
+    def test_safety_boundary_in_same_paragraph_suppresses_warning(self):
+        doc = (
+            "---\\nname: alpha\\ndescription: A sufficiently long description.\\n---\\n"
+            "Delete the archive only after explicit approval and a verified rollback checkpoint."
+        )
+        report = validate_skills(self.repo({"skills/a/SKILL.md": doc}))
+        self.assertEqual(report.warnings, [])
+
     def test_no_skill_files_fails(self):
         report = validate_skills(self.repo({"README.md": "nothing"}))
         self.assertTrue(any("no SKILL.md" in item for item in report.errors))
