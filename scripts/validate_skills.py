@@ -126,7 +126,7 @@ def validate_skills(root: Path) -> Report:
                 break
         # A safety cue must be in the same paragraph as the high-impact action.
         # A distant mention of "rollback" must not bless an unrelated delete.
-        paragraphs = re.split(r"\\n\\s*\\n", content)
+        paragraphs = re.split(r"\n\s*\n", content)
         if any(HIGH_IMPACT.search(paragraph) and not SAFETY_CUES.search(paragraph) for paragraph in paragraphs):
             report.warnings.append(f"{rel}: high-impact action language lacks an explicit safety boundary in its paragraph")
     return report
