@@ -11,7 +11,7 @@ let a shell command wander into production unattended.
 
 ## 2. Add intent patterns
 - `gateway/intent.py`: add regex rules BEFORE the broad echo/search block
-  (anchor: `(r"\\b(echo|search|find|look|discover)\\b.*\\b(\\w+)\\b", "/echo", ...)`).
+  (anchor: `(r"\b(echo|search|find|look|discover)\b.*\b(\w+)\b", "/echo", ...)`).
 - Specific-first ordering matters; late rules shadow broad ones.
 
 ## 3. Sync the manifest
