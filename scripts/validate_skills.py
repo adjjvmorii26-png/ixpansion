@@ -17,9 +17,10 @@ SECRET_PATTERNS = (
     re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
 )
 UNSAFE_COMMANDS = (
-    re.compile(r"(?im)^\s*(?:\d+\.\s*)?git\s+push\s+(?:origin\s+)?main\b"),
-    re.compile(r"(?im)^\s*(?:\d+\.\s*)?vercel\s+--(?:yes\s+)?prod\b"),
-    re.compile(r"(?im)^\s*(?:\d+\.\s*)?git\s+push\s+--force\b"),
+    # Match command-shaped text anywhere, including Markdown bullets and inline code.
+    re.compile(r"(?i)(?<![A-Za-z0-9_])git\s+push\s+(?:origin\s+)?main\b"),
+    re.compile(r"(?i)(?<![A-Za-z0-9_])vercel\s+(?:--yes\s+)?--prod\b"),
+    re.compile(r"(?i)(?<![A-Za-z0-9_])git\s+push\s+--force\b"),
 )
 HIGH_IMPACT = re.compile(r"\b(?:prune|delete|remove|archive|mutate|deploy|overwrite|publish)\b", re.I)
 SAFETY_CUES = re.compile(r"\b(?:approval|approved|dry.run|rollback|backup|proposal.only|human review|explicitly authorize)\b", re.I)
