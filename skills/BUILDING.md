@@ -10,7 +10,8 @@ inventory observed by the Skill Vitality gate.
 | Skill | Purpose | Location |
 |---|---|---|
 | `ixpansion-wave-builder` | Build and validate evolution waves using isolated branches and approval-gated releases | `codetools/plugins/ixpansion-toolkit/skills/ixpansion-wave-builder` |
-| `artifact-parity-gate` | Verify canonical artifacts and their derived copies without silent overwrites | `skills/artifact-parity-gate` |\n| `organism-evolution-observatory` | Coordinate evidence-backed, approval-bounded skill evolution | `skills/organism-evolution-observatory` |
+| `artifact-parity-gate` | Verify canonical artifacts and their derived copies without silent overwrites | `skills/artifact-parity-gate` |
+| `organism-evolution-observatory` | Coordinate evidence-backed, approval-bounded skill evolution | `skills/organism-evolution-observatory` |
 | `antimemetic_weave` | Analyze absence patterns and negative-space relationships | `skills/r1/antimemetic_weave` |
 | `blog_curator` | Create, classify, search, surface, and safely archive blog posts | `skills/r1/blog_curator` |
 | `chrono_relay` | Analyze temporal mechanics, cyclic memory, and archive timelines | `skills/r1/chrono_relay` |
