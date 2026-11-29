@@ -72,7 +72,10 @@ The gate checks required YAML frontmatter, valid and unique names, useful
 descriptions, readable non-empty files, likely credential literals, direct
 default-branch or production commands, and high-impact action language without
 an explicit safety boundary. The latter is reported as a warning. See
-[SAFETY.md](SAFETY.md) for the shared execution contract.
+[SAFETY.md](SAFETY.md) for the shared execution contract. The optional
+[vitality metadata proposal](VITALITY.md) is descriptive only and grants no
+permissions. The [Organism Evolution Observatory](organism-evolution-observatory/SKILL.md)
+defines the evidence-backed mutation lifecycle.
 
 A passing static gate is not proof that a skill's external tools, connectors,
 provider permissions, or live side effects work. Report static lint, desk
