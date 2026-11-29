@@ -6,6 +6,7 @@ on:
     paths:
       - "skills/**"
       - "codetools/plugins/**/SKILL.md"
+      - "**/checklist.md"
       - "scripts/validate_skills.py"
       - "tests/test_skill_vitality.py"
       - ".github/workflows/skill-vitality.yml"
@@ -14,6 +15,7 @@ on:
     paths:
       - "skills/**"
       - "codetools/plugins/**/SKILL.md"
+      - "**/checklist.md"
       - "scripts/validate_skills.py"
       - "tests/test_skill_vitality.py"
       - ".github/workflows/skill-vitality.yml"

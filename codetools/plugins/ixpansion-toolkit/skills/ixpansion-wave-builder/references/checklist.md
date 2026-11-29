@@ -1,7 +1,7 @@
-# IXpansion Wave Checklist (14 steps)
+# IXPANSION Wave Checklist (14 steps)
 
-Follow this exact order. Each step has hidden failure modes that have broken
-production before.
+Follow this order. Treat every wave as a reviewable change, not an excuse to
+let a shell command wander into production unattended.
 
 ## 1. Write the organs
 - Create 5-8 `api/<name>.py` files. Each defines `coherence_vitals()`,
@@ -55,24 +55,28 @@ production before.
 - `REVELATIONS.md`: new revelation at top.
 - README header version + living-module count.
 
-## 10. Commit + push
-```bash
-git add -A
-git commit -m "Wave N — <Name>\n\n5-8 new organs: ..."
-git push origin main
-```
+## 10. Commit and publish a review branch
+- Create a dedicated feature branch from the verified current default-branch SHA.
+- Run focused tests, relevant regression suites, secret scans, and `git diff --check`.
+- Commit only the intended files and push the feature branch.
+- Open a pull request with the exact scope, test evidence, and rollback reference.
+- Never push directly to the default branch or force-push shared history.
 
-## 11. Deploy
-```bash
-vercel --yes --prod --token <VCP_TOKEN>
-```
+## 11. Preview and production release gates
+- Use a preview deployment for review when the project integration supports it.
+- A preview build is not a production release and does not prove live health.
+- Production deployment requires explicit approval for the exact project, commit,
+  environment, and deployment action after required CI and human review pass.
+- Use the connected Vercel integration or an approved secure credential flow;
+  never put tokens in shell commands, source files, or logs.
+- Record the deployment ID and preserve the previous known-good deployment as
+  the rollback target before promotion.
 
 ## 12. Verify
-```bash
-curl -s https://ixpansion.vercel.app/health
-curl -s https://ixpansion.vercel.app/api/<new_organ>
-curl -s -o /dev/null -w "%{http_code}" https://ixpansion.vercel.app/<dashboard>
-```
+- After an approved deployment, verify the exact deployment and health endpoint.
+- Check the new organ endpoint and dashboard route against expected responses.
+- Record HTTP status, timestamp, deployment ID, and any degraded behavior.
+- If production was not approved, report preview-only verification clearly.
 
 ## Critical bugs — check every time
 - `from __future__ annotations` (missing `import`) → SyntaxError, deploy fails.
@@ -81,3 +85,4 @@ curl -s -o /dev/null -w "%{http_code}" https://ixpansion.vercel.app/<dashboard>
 - `return` missing after route import → 500s on that route.
 - Vercel read-only FS → state must fall back to in-memory.
 - Manifest out of sync → regulator health drops / modules vanish from lists.
+- A preview URL or green build is not proof that production is healthy.
